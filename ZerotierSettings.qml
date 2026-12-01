@@ -45,7 +45,7 @@ PluginSettings {
         minimum: 5
         maximum: 60
         unit: "s"
-        leftIcon: "schedule"
+        startIcon: "schedule"
     }
 
     SliderSetting {
@@ -56,7 +56,7 @@ PluginSettings {
         minimum: 1
         maximum: 15
         unit: "s"
-        leftIcon: "refresh"
+        startIcon: "refresh"
     }
 
     StringSetting {

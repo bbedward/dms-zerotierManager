@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 import qs.Services
 import qs.Modules.Plugins
 
@@ -494,7 +495,7 @@ PluginComponent {
                 anchors.centerIn: parent
                 spacing: Theme.spacingXS
 
-                DankIcon {
+                DIcon {
                     name: root.pillIcon()
                     size: Theme.fontSizeLarge
                     color: root.pillFgColor()
@@ -511,7 +512,7 @@ PluginComponent {
                 }
             }
 
-            DankTooltip { text: root.pillTooltip() }
+            DTooltip { text: root.pillTooltip() }
         }
     }
 
@@ -543,7 +544,7 @@ PluginComponent {
                 anchors.centerIn: parent
                 spacing: Theme.spacingXS
 
-                DankIcon {
+                DIcon {
                     name: root.pillIcon()
                     size: Theme.fontSizeLarge
                     color: root.pillFgColor()
@@ -560,7 +561,7 @@ PluginComponent {
                 }
             }
 
-            DankTooltip { text: root.pillTooltip() }
+            DTooltip { text: root.pillTooltip() }
         }
     }
 
@@ -588,7 +589,7 @@ PluginComponent {
                         ? Theme.withAlpha(Theme.primary, 0.12)
                         : "transparent"
 
-                    DankIcon {
+                    DIcon {
                         anchors.centerIn: parent
                         name: "refresh"
                         size: Theme.iconSize - 4
@@ -612,7 +613,7 @@ PluginComponent {
                         onClicked: root.refresh()
                     }
 
-                    DankTooltip { text: "Refresh" }
+                    DTooltip { text: "Refresh" }
                 }
             }
 
@@ -677,7 +678,7 @@ PluginComponent {
                                     spacing: Theme.spacingM
 
                                     // Leading state icon
-                                    DankIcon {
+                                    DIcon {
                                         anchors.verticalCenter: parent.verticalCenter
                                         name: root.isInFlight(modelData.nwid) ? "progress_activity" : root.rowIcon(modelData)
                                         size: Theme.fontSizeLarge + 4
@@ -721,7 +722,7 @@ PluginComponent {
                                                     id: badgeRow
                                                     anchors.centerIn: parent
                                                     spacing: 4
-                                                    DankIcon {
+                                                    DIcon {
                                                         visible: modelData.routeActive
                                                         anchors.verticalCenter: parent.verticalCenter
                                                         name: "alt_route"
@@ -769,7 +770,7 @@ PluginComponent {
                                                     id: dnsRow
                                                     anchors.centerIn: parent
                                                     spacing: 4
-                                                    DankIcon {
+                                                    DIcon {
                                                         anchors.verticalCenter: parent.verticalCenter
                                                         name: "dns"
                                                         size: Theme.fontSizeSmall
@@ -819,13 +820,13 @@ PluginComponent {
                                             width: parent.width
                                             spacing: Theme.spacingS
 
-                                            DankButton {
+                                            DButton {
                                                 visible: modelData.joined
                                                 enabled: !root.isInFlight(modelData.nwid)
                                                 text: "Leave"
                                                 onClicked: root.executeAction("leave", modelData.nwid, modelData.name)
                                             }
-                                            DankButton {
+                                            DButton {
                                                 visible: modelData.joined
                                                 enabled: !root.isInFlight(modelData.nwid)
                                                 text: modelData.allowDefault ? "Default: on" : "Default: off"
@@ -834,7 +835,7 @@ PluginComponent {
                                                     modelData.nwid, modelData.name
                                                 )
                                             }
-                                            DankButton {
+                                            DButton {
                                                 visible: modelData.joined
                                                 enabled: !root.isInFlight(modelData.nwid)
                                                 text: modelData.allowDNS ? "DNS: on" : "DNS: off"
@@ -843,13 +844,13 @@ PluginComponent {
                                                     modelData.nwid, modelData.name
                                                 )
                                             }
-                                            DankButton {
+                                            DButton {
                                                 visible: !modelData.joined
                                                 enabled: !root.isInFlight(modelData.nwid)
                                                 text: "Join"
                                                 onClicked: root.executeAction("join", modelData.nwid, modelData.name)
                                             }
-                                            DankButton {
+                                            DButton {
                                                 visible: !modelData.joined
                                                 enabled: !root.isInFlight(modelData.nwid)
                                                 text: "Join + route"
