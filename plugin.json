@@ -11,7 +11,7 @@
     "icon": "vpn_lock",
     "component": "./ZerotierWidget.qml",
     "settings": "./ZerotierSettings.qml",
-    "requires_dms": ">=0.3.0",
+    "requires_dms": ">=2.0.0",
     "requires": ["zerotier-cli", "ip"],
     "permissions": ["settings_read", "settings_write", "process"]
 }
